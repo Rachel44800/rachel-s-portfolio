@@ -7,7 +7,7 @@ const nav = [
   { href: "#education", label: "Education" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
+  { href: "#certificates", label: "Achievements" },
 ];
 
 export function SiteHeader() {
