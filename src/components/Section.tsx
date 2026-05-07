@@ -14,7 +14,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-20 border-t border-border/60 py-24">
+    <section id={id} className="scroll-mt-20 py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12 max-w-3xl">
           <div className="font-mono text-xs uppercase tracking-[0.22em] text-primary">
