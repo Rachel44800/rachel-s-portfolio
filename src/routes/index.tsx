@@ -7,7 +7,7 @@ import { Education } from "@/components/Education";
 import { Projects } from "@/components/Projects";
 import { SocialRail } from "@/components/SocialRail";
 import { Skills } from "@/components/Skills";
-import { Contact } from "@/components/Contact";
+import { Certificates } from "@/components/Certificates";
 
 const title = "Rachel Madzunya — Full Stack Developer & Data/Systems Analyst";
 const description =
@@ -42,7 +42,7 @@ function Index() {
         <Education />
         <Projects />
         <Skills />
-        <Contact />
+        <Certificates />
       </main>
       <SiteFooter />
     </div>
