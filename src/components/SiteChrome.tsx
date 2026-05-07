@@ -29,7 +29,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <a
-          href="#contact"
+          href="mailto:rachelmadzunya@gmail.com"
           className="hidden items-center gap-2 rounded-md bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-elevated md:inline-flex"
         >
           <Mail className="h-4 w-4" /> Get in touch
