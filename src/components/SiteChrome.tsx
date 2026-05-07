@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
 
 const nav = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
+  { href: "#education", label: "Education" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
@@ -11,13 +12,10 @@ const nav = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link to="/" className="flex items-center gap-2 font-display font-semibold">
-          <span className="grid h-8 w-8 place-items-center rounded-md bg-gradient-to-br from-primary to-data text-primary-foreground font-mono text-sm">
-            RM
-          </span>
-          <span className="hidden sm:inline">Rachel Madzunya</span>
+        <Link to="/" className="font-display text-base font-semibold tracking-tight">
+          Rachel Madzunya
         </Link>
         <nav className="hidden items-center gap-7 md:flex">
           {nav.map((n) => (
@@ -32,7 +30,7 @@ export function SiteHeader() {
         </nav>
         <a
           href="#contact"
-          className="hidden items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-elevated md:inline-flex"
+          className="hidden items-center gap-2 rounded-md bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-elevated md:inline-flex"
         >
           <Mail className="h-4 w-4" /> Get in touch
         </a>
@@ -43,20 +41,23 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/60 py-10">
+    <footer className="py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
         <p className="text-sm text-muted-foreground">
           © {new Date().getFullYear()} Rachel Madzunya — Built with care.
         </p>
         <div className="flex items-center gap-4 text-muted-foreground">
-          <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-foreground transition-colors">
+          <a href="https://github.com/Rachel44800" target="_blank" rel="noreferrer" aria-label="GitHub" className="transition-colors hover:text-foreground">
             <Github className="h-5 w-5" />
           </a>
-          <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-foreground transition-colors">
+          <a href="https://www.linkedin.com/in/rachel-madzunya-aa639725b" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="transition-colors hover:text-foreground">
             <Linkedin className="h-5 w-5" />
           </a>
-          <a href="mailto:hello@example.com" aria-label="Email" className="hover:text-foreground transition-colors">
+          <a href="mailto:rachelmadzunya@gmail.com" aria-label="Email" className="transition-colors hover:text-foreground">
             <Mail className="h-5 w-5" />
+          </a>
+          <a href="tel:+27712161743" aria-label="Phone" className="transition-colors hover:text-foreground">
+            <Phone className="h-5 w-5" />
           </a>
         </div>
       </div>
