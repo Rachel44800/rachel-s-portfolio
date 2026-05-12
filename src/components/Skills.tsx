@@ -11,7 +11,6 @@ import {
   Notebook,
   Palette,
   Server,
-  Settings2,
   Sparkles,
   Table,
   Workflow,
