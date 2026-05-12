@@ -34,8 +34,7 @@ const projects: Project[] = [
     title: "Full Stack E-Commerce System with Payment Workflow",
     kind: "Featured",
     tag: "dev",
-    blurb:
-      "End-to-end e-commerce platform with a real payment verification workflow.",
+    blurb: "End-to-end e-commerce platform with a real payment verification workflow.",
     bullets: [
       "Built a full-stack e-commerce platform using React and Django.",
       "Implemented order lifecycle: order → payment → verification → shipping.",
@@ -49,8 +48,7 @@ const projects: Project[] = [
     title: "Customer Demographics & Behavior Analysis",
     kind: "Data Analytics",
     tag: "data",
-    blurb:
-      "Exploratory analysis turning a raw customer dataset into segmentation insight.",
+    blurb: "Exploratory analysis turning a raw customer dataset into segmentation insight.",
     bullets: [
       "Cleaned and analyzed a customer dataset using Python and Pandas.",
       "Performed exploratory data analysis (EDA) across age, gender and city.",
@@ -63,12 +61,7 @@ const projects: Project[] = [
 
 export function Projects() {
   return (
-    <Section
-      id="projects"
-      eyebrow="Selected Work"
-      title="Projects across full stack and data."
-      description="A balance of production systems and analytical work — the same problem-solving applied to two sides of the stack."
-    >
+    <Section id="projects" eyebrow="Selected Work" title="Projects across full stack and data.">
       <div className="flex flex-col gap-6">
         {projects.map((p) => (
           <ProjectCard key={p.title} project={p} />
@@ -80,9 +73,7 @@ export function Projects() {
 
 function ProjectCard({ project }: { project: Project }) {
   const accent =
-    project.tag === "data"
-      ? "text-data border-data/40"
-      : "text-primary border-primary/40";
+    project.tag === "data" ? "text-data border-data/40" : "text-primary border-primary/40";
 
   const Icon = project.tag === "data" ? BarChart3 : Boxes;
 
@@ -114,7 +105,9 @@ function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col p-7">
         <div className="flex items-center justify-between gap-4">
-          <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${accent}`}>
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${accent}`}
+          >
             <Icon className="h-3 w-3" /> {project.kind}
           </span>
           {project.url && (
@@ -128,7 +121,9 @@ function ProjectCard({ project }: { project: Project }) {
         <ul className="mt-5 space-y-2 text-sm text-foreground/85">
           {project.bullets.map((b) => (
             <li key={b} className="flex gap-2.5">
-              <span className={`mt-2 h-1 w-1 shrink-0 rounded-full ${project.tag === "data" ? "bg-data" : "bg-primary"}`} />
+              <span
+                className={`mt-2 h-1 w-1 shrink-0 rounded-full ${project.tag === "data" ? "bg-data" : "bg-primary"}`}
+              />
               <span className="leading-relaxed">{b}</span>
             </li>
           ))}
@@ -136,7 +131,10 @@ function ProjectCard({ project }: { project: Project }) {
 
         <div className="mt-6 flex flex-wrap gap-1.5 border-t border-border/60 pt-5">
           {project.stack.map((s) => (
-            <span key={s} className="rounded-md bg-secondary px-2 py-0.5 font-mono text-[11px] text-secondary-foreground">
+            <span
+              key={s}
+              className="rounded-md bg-secondary px-2 py-0.5 font-mono text-[11px] text-secondary-foreground"
+            >
               {s}
             </span>
           ))}

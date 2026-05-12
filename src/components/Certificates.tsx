@@ -1,88 +1,93 @@
 import { Section } from "./Section";
-import { Award, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import dataAnalyticsEssentials from "@/assets/Data Analytics Essentials.png";
+import dataAnalyticsWithAi from "@/assets/Data Analytics with AI.jpg";
+import pythonSololearn from "@/assets/python sololearn.png";
+import htmlSololearn from "@/assets/html sololearn.png";
+import sqlSololearn from "@/assets/sql sololearn.png";
 
 type Cert = {
+  id: string;
   name: string;
   issuer: string;
   date: string;
   description: string;
   url: string;
-  image?: string;
+  image: string;
 };
 
 const certificates: Cert[] = [
   {
-    name: "Add your certificate name",
-    issuer: "Issuing Organization",
-    date: "2024",
+    id: "cisco-data-analytics-essentials",
+    name: "Data Analytics Essentials",
+    issuer: "Cisco",
+    date: "Feb 2026",
     description:
-      "Short description of what this certification covers and the skills it validates.",
-    url: "#",
+      "Broad understanding of how the data analytics process creates value from data; data characteristics, formats, acquisition, and transformation; analysis with basic statistics and preparation; hands-on work in Excel, SQL, Tableau, and related tools.",
+    url: "https://www.credly.com/badges/1c5679b6-abde-40f1-9e05-250106d7a054/public_url",
+    image: dataAnalyticsEssentials,
   },
   {
-    name: "Add your certificate name",
-    issuer: "Issuing Organization",
-    date: "2024",
+    id: "sololearn-data-analytics-ai",
+    name: "Data Analytics with AI",
+    issuer: "Sololearn",
+    date: "Feb 2026",
     description:
-      "Short description of what this certification covers and the skills it validates.",
-    url: "#",
+      "Foundational data analysis, interpretation, and visualization with AI tools and techniques to manage and analyze data, derive insights, and support data-driven decisions.",
+    url: "https://www.sololearn.com/certificates/CC-GW8VQ4VW",
+    image: dataAnalyticsWithAi,
   },
   {
-    name: "Add your certificate name",
-    issuer: "Issuing Organization",
-    date: "2024",
+    id: "sololearn-python",
+    name: "Introduction to Programming Using Python",
+    issuer: "Sololearn",
+    date: "Feb 2023",
     description:
-      "Short description of what this certification covers and the skills it validates.",
-    url: "#",
+      "Core Python programming: syntax, control flow, functions, and practical coding fundamentals.",
+    url: "https://www.sololearn.com/certificates/CT-JKZGZNOJ",
+    image: pythonSololearn,
   },
   {
-    name: "Add your certificate name",
-    issuer: "Issuing Organization",
-    date: "2024",
+    id: "sololearn-html5-js-css3",
+    name: "Programming in HTML5 with JavaScript and CSS3",
+    issuer: "Sololearn",
+    date: "Feb 2023",
     description:
-      "Short description of what this certification covers and the skills it validates.",
-    url: "#",
+      "Web development foundations: semantic HTML5, JavaScript interactivity, and CSS3 layout and styling.",
+    url: "https://www.sololearn.com/certificates/CT-RZ9NUPXY",
+    image: htmlSololearn,
   },
   {
-    name: "Add your certificate name",
-    issuer: "Issuing Organization",
-    date: "2024",
+    id: "sololearn-sql",
+    name: "Developing SQL Databases",
+    issuer: "Sololearn",
+    date: "Dec 2022",
     description:
-      "Short description of what this certification covers and the skills it validates.",
-    url: "#",
+      "Relational databases, SQL querying, and essential practices for developing and working with database-backed systems.",
+    url: "https://www.sololearn.com/certificates/CT-KO9FREJF",
+    image: sqlSololearn,
   },
 ];
 
 export function Certificates() {
   return (
-    <Section
-      id="certificates"
-      eyebrow="Achievements"
-      title="Certificates & badges."
-      description="A collection of credentials I've earned along the way. Click any card to view the certificate or badge."
-    >
+    <Section id="certificates" eyebrow="Achievements" title="Certificates & badges.">
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {certificates.map((c) => (
           <a
-            key={c.name}
+            key={c.id}
             href={c.url}
             target="_blank"
             rel="noreferrer"
             className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface/40 transition-all hover:border-primary/40 hover:bg-surface-elevated hover:shadow-glow"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-primary/10 via-background to-data/10">
-              {c.image ? (
-                <img
-                  src={c.image}
-                  alt={c.name}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center">
-                  <Award className="h-16 w-16 text-primary/60" strokeWidth={1.2} />
-                </div>
-              )}
+              <img
+                src={c.image}
+                alt={c.name}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
               <div className="absolute right-3 top-3 rounded-md bg-background/80 p-1.5 opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
                 <ExternalLink className="h-4 w-4 text-foreground" />
               </div>

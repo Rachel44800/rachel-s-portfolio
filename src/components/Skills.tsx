@@ -118,12 +118,7 @@ function SkillList({ items }: { items: Item[] }) {
 
 export function Skills() {
   return (
-    <Section
-      id="skills"
-      eyebrow="Skills"
-      title="Tools I reach for."
-      description="Two sides of one stack — engineering systems people rely on, and analyzing the data they produce."
-    >
+    <Section id="skills" eyebrow="Skills" title="Tools I reach for.">
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {groups.map((g) => (
           <div key={g.title}>
