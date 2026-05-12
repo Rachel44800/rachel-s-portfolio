@@ -1,43 +1,63 @@
 import { Section } from "./Section";
-import { Cloud, Code2, Database, LineChart, Wrench } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 
-const groups: { title: string; icon: LucideIcon; tone: "dev" | "data"; items: string[] }[] = [
+type Group = {
+  title: string;
+  subgroups?: { label: string; items: string[] }[];
+  items?: string[];
+};
+
+const groups: Group[] = [
   {
-    title: "Core Development",
-    icon: Code2,
-    tone: "dev",
-    items: ["Python (Django)", "JavaScript (ES6+)", "React", "REST APIs", "Backend Development"],
-  },
-  {
-    title: "Data & Analytics",
-    icon: LineChart,
-    tone: "data",
+    title: "Programming & Data Analysis",
     items: [
-      "Python (Pandas, NumPy)",
-      "Data Cleaning & Transformation",
-      "Exploratory Data Analysis",
-      "SQL for Data Analysis",
-      "Data Visualization (Matplotlib)",
+      "Python",
+      "Pandas",
+      "Data Cleaning",
+      "Exploratory Data Analysis (EDA)",
+      "Jupyter Notebook",
     ],
   },
   {
-    title: "Databases",
-    icon: Database,
-    tone: "dev",
-    items: ["PostgreSQL", "MySQL", "Supabase"],
+    title: "Databases & Business Intelligence",
+    items: [
+      "PostgreSQL",
+      "SQL Queries",
+      "Data Aggregation",
+      "Filtering & Joins",
+      "Business Data Analysis",
+      "Tableau",
+      "Interactive Dashboards",
+      "KPI Design",
+      "Dashboard Layout Design",
+      "Business Reporting",
+      "Data Storytelling",
+    ],
+  },
+  {
+    title: "Full Stack Development",
+    subgroups: [
+      {
+        label: "Frontend",
+        items: ["React", "HTML", "CSS", "Bootstrap", "Responsive Design"],
+      },
+      {
+        label: "Backend",
+        items: ["Django", "REST APIs", "Business Logic Development"],
+      },
+    ],
   },
   {
     title: "Tools & Platforms",
-    icon: Wrench,
-    tone: "dev",
-    items: ["GitHub", "Postman", "Jira", "ClickUp", "Sentry", "UptimeRobot"],
-  },
-  {
-    title: "Deployment",
-    icon: Cloud,
-    tone: "dev",
-    items: ["Vercel", "Render", "Domain Hosting (Truehost)"],
+    items: [
+      "Git",
+      "GitHub",
+      "Postman",
+      "Jira",
+      "ClickUp",
+      "Render",
+      "Vercel",
+      "Supabase",
+    ],
   },
 ];
 
@@ -49,31 +69,37 @@ export function Skills() {
       title="Tools I reach for."
       description="Two sides of one stack — engineering systems people rely on, and analyzing the data they produce."
     >
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {groups.map((g) => {
-          const Icon = g.icon;
-          const accent = g.tone === "data" ? "text-data" : "text-primary";
-          return (
-            <div key={g.title} className="rounded-xl border border-border bg-surface/40 p-6">
-              <div className="flex items-center gap-2.5">
-                <span className={`grid h-8 w-8 place-items-center rounded-md bg-secondary ${accent}`}>
-                  <Icon className="h-4 w-4" />
-                </span>
-                <h3 className="font-display text-base font-semibold">{g.title}</h3>
-              </div>
-              <ul className="mt-4 flex flex-wrap gap-1.5">
+      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        {groups.map((g) => (
+          <div key={g.title}>
+            <h3 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-primary">
+              {g.title}
+            </h3>
+            {g.items && (
+              <ul className="mt-4 space-y-2 text-sm text-foreground/85">
                 {g.items.map((it) => (
-                  <li
-                    key={it}
-                    className="rounded-md border border-border/70 bg-background/60 px-2.5 py-1 font-mono text-xs text-foreground/85"
-                  >
-                    {it}
-                  </li>
+                  <li key={it}>{it}</li>
                 ))}
               </ul>
-            </div>
-          );
-        })}
+            )}
+            {g.subgroups && (
+              <div className="mt-4 space-y-5">
+                {g.subgroups.map((sg) => (
+                  <div key={sg.label}>
+                    <div className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                      {sg.label}
+                    </div>
+                    <ul className="mt-2 space-y-2 text-sm text-foreground/85">
+                      {sg.items.map((it) => (
+                        <li key={it}>{it}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
       </div>
     </Section>
   );
