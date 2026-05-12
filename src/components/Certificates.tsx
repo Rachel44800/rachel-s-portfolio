@@ -19,6 +19,38 @@ const certificates: Cert[] = [
       "Short description of what this certification covers and the skills it validates.",
     url: "#",
   },
+  {
+    name: "Add your certificate name",
+    issuer: "Issuing Organization",
+    date: "2024",
+    description:
+      "Short description of what this certification covers and the skills it validates.",
+    url: "#",
+  },
+  {
+    name: "Add your certificate name",
+    issuer: "Issuing Organization",
+    date: "2024",
+    description:
+      "Short description of what this certification covers and the skills it validates.",
+    url: "#",
+  },
+  {
+    name: "Add your certificate name",
+    issuer: "Issuing Organization",
+    date: "2024",
+    description:
+      "Short description of what this certification covers and the skills it validates.",
+    url: "#",
+  },
+  {
+    name: "Add your certificate name",
+    issuer: "Issuing Organization",
+    date: "2024",
+    description:
+      "Short description of what this certification covers and the skills it validates.",
+    url: "#",
+  },
 ];
 
 export function Certificates() {
