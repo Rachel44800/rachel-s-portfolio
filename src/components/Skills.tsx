@@ -1,36 +1,69 @@
 import { Section } from "./Section";
+import {
+  Code2,
+  Database,
+  BarChart3,
+  Filter,
+  GitBranch,
+  Layers,
+  LineChart,
+  Network,
+  Notebook,
+  Palette,
+  Server,
+  Settings2,
+  Sparkles,
+  Table,
+  Workflow,
+  Boxes,
+  Globe,
+  Cloud,
+  GitMerge,
+  Send,
+  Trello,
+  ListChecks,
+  Rocket,
+  Triangle,
+  CloudCog,
+  FileCode2,
+  Braces,
+  Wand2,
+  PieChart,
+  type LucideIcon,
+} from "lucide-react";
 
+type Item = { name: string; icon: LucideIcon };
 type Group = {
   title: string;
-  subgroups?: { label: string; items: string[] }[];
-  items?: string[];
+  subgroups?: { label: string; items: Item[] }[];
+  items?: Item[];
 };
 
 const groups: Group[] = [
   {
     title: "Programming & Data Analysis",
     items: [
-      "Python",
-      "Pandas",
-      "Data Cleaning",
-      "Exploratory Data Analysis (EDA)",
-      "Jupyter Notebook",
+      { name: "Python", icon: Code2 },
+      { name: "Pandas", icon: Table },
+      { name: "Data Cleaning", icon: Wand2 },
+      { name: "Exploratory Data Analysis (EDA)", icon: LineChart },
+      { name: "Jupyter Notebook", icon: Notebook },
     ],
   },
   {
     title: "Databases & Business Intelligence",
     items: [
-      "PostgreSQL",
-      "SQL Queries",
-      "Data Aggregation",
-      "Filtering & Joins",
-      "Business Data Analysis",
-      "Tableau",
-      "Interactive Dashboards",
-      "KPI Design",
-      "Dashboard Layout Design",
-      "Business Reporting",
-      "Data Storytelling",
+      { name: "PostgreSQL", icon: Database },
+      { name: "SQL Queries", icon: Braces },
+      { name: "Data Aggregation", icon: Layers },
+      { name: "Filtering & Joins", icon: Filter },
+      { name: "Business Data Analysis", icon: BarChart3 },
+      { name: "Tableau", icon: PieChart },
+      { name: "Interactive Dashboards", icon: Sparkles },
+      { name: "KPI Design", icon: LineChart },
+      { name: "Dashboard Layout Design", icon: Palette },
+      { name: "Business Reporting", icon: FileCode2 },
+      { name: "Data Storytelling", icon: Workflow },
     ],
   },
   {
@@ -38,28 +71,52 @@ const groups: Group[] = [
     subgroups: [
       {
         label: "Frontend",
-        items: ["React", "HTML", "CSS", "Bootstrap", "Responsive Design"],
+        items: [
+          { name: "React", icon: Boxes },
+          { name: "HTML", icon: Globe },
+          { name: "CSS", icon: Palette },
+          { name: "Bootstrap", icon: Layers },
+          { name: "Responsive Design", icon: Network },
+        ],
       },
       {
         label: "Backend",
-        items: ["Django", "REST APIs", "Business Logic Development"],
+        items: [
+          { name: "Django", icon: Server },
+          { name: "REST APIs", icon: Cloud },
+          { name: "Business Logic Development", icon: Workflow },
+        ],
       },
     ],
   },
   {
     title: "Tools & Platforms",
     items: [
-      "Git",
-      "GitHub",
-      "Postman",
-      "Jira",
-      "ClickUp",
-      "Render",
-      "Vercel",
-      "Supabase",
+      { name: "Git", icon: GitBranch },
+      { name: "GitHub", icon: GitMerge },
+      { name: "Postman", icon: Send },
+      { name: "Jira", icon: Trello },
+      { name: "ClickUp", icon: ListChecks },
+      { name: "Render", icon: Rocket },
+      { name: "Vercel", icon: Triangle },
+      { name: "Supabase", icon: CloudCog },
+      { name: "Settings", icon: Settings2 },
     ],
   },
 ];
+
+function SkillList({ items }: { items: Item[] }) {
+  return (
+    <ul className="mt-4 space-y-2.5 text-sm text-foreground/85">
+      {items.map(({ name, icon: Icon }) => (
+        <li key={name} className="flex items-center gap-2.5">
+          <Icon className="h-4 w-4 shrink-0 text-primary" strokeWidth={1.75} />
+          <span>{name}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function Skills() {
   return (
@@ -75,13 +132,7 @@ export function Skills() {
             <h3 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-primary">
               {g.title}
             </h3>
-            {g.items && (
-              <ul className="mt-4 space-y-2 text-sm text-foreground/85">
-                {g.items.map((it) => (
-                  <li key={it}>{it}</li>
-                ))}
-              </ul>
-            )}
+            {g.items && <SkillList items={g.items} />}
             {g.subgroups && (
               <div className="mt-4 space-y-5">
                 {g.subgroups.map((sg) => (
@@ -89,11 +140,7 @@ export function Skills() {
                     <div className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
                       {sg.label}
                     </div>
-                    <ul className="mt-2 space-y-2 text-sm text-foreground/85">
-                      {sg.items.map((it) => (
-                        <li key={it}>{it}</li>
-                      ))}
-                    </ul>
+                    <SkillList items={sg.items} />
                   </div>
                 ))}
               </div>
