@@ -38,10 +38,10 @@ function Index() {
       <main>
         <Hero />
         <About />
+        <Skills />
         <Experience />
         <Education />
         <Projects />
-        <Skills />
         <Certificates />
       </main>
       <SiteFooter />
