@@ -100,7 +100,6 @@ const groups: Group[] = [
       { name: "Render", icon: Rocket },
       { name: "Vercel", icon: Triangle },
       { name: "Supabase", icon: CloudCog },
-      { name: "Settings", icon: Settings2 },
     ],
   },
 ];
