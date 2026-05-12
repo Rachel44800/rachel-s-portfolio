@@ -96,7 +96,7 @@ function ProjectCard({ project }: { project: Project }) {
       {...wrapperProps}
       className={`group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface/40 transition-all hover:bg-surface-elevated ${
         project.url ? "hover:border-primary/40 hover:shadow-glow" : ""
-      } ${featured ? "lg:col-span-2" : ""}`}
+      }`}
     >
       {project.image && (
         <div className="relative aspect-[16/9] overflow-hidden border-b border-border/60 bg-gradient-to-br from-primary/5 via-background to-data/10">
