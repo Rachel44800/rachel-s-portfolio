@@ -15,6 +15,22 @@ type Project = {
 
 const projects: Project[] = [
   {
+    title: "Sales & Revenue Analysis Dashboard",
+    kind: "Data Analytics",
+    tag: "data",
+    blurb:
+      "Interactive Tableau dashboard analyzing sales, profit, and revenue trends across categories, regions, and products.",
+    bullets: [
+      "Built an interactive Tableau dashboard tracking $2.29M in total sales and $285K profit across 37K+ orders.",
+      "Visualized sales performance by category (Technology, Furniture, Office Supplies) and profit by region.",
+      "Surfaced monthly sales trends to highlight seasonality and revenue spikes.",
+      "Ranked top-performing products to inform inventory and merchandising decisions.",
+    ],
+    stack: ["Tableau", "Data Visualization", "KPI Dashboards", "Sales Analytics"],
+    url: "https://public.tableau.com/views/RETAILSALESPERFORMANCEDASHBOARD_17785725078370/RETAILSALESPERFORMANCEDASHBOARD",
+    image: retailDashboard,
+  },
+  {
     title: "Full Stack E-Commerce System with Payment Workflow",
     kind: "Featured",
     tag: "dev",
@@ -43,22 +59,6 @@ const projects: Project[] = [
     ],
     stack: ["Python", "Pandas", "NumPy", "Matplotlib", "Jupyter"],
   },
-  {
-    title: "Retail Sales Performance Dashboard",
-    kind: "Data Analytics",
-    tag: "data",
-    blurb:
-      "Interactive Tableau dashboard analyzing sales, profit, and revenue trends across categories, regions, and products.",
-    bullets: [
-      "Built an interactive Tableau dashboard tracking $2.29M in total sales and $285K profit across 37K+ orders.",
-      "Visualized sales performance by category (Technology, Furniture, Office Supplies) and profit by region.",
-      "Surfaced monthly sales trends to highlight seasonality and revenue spikes.",
-      "Ranked top-performing products to inform inventory and merchandising decisions.",
-    ],
-    stack: ["Tableau", "Data Visualization", "KPI Dashboards", "Sales Analytics"],
-    url: "https://public.tableau.com/views/RETAILSALESPERFORMANCEDASHBOARD_17785725078370/RETAILSALESPERFORMANCEDASHBOARD",
-    image: retailDashboard,
-  },
 ];
 
 export function Projects() {
@@ -69,16 +69,16 @@ export function Projects() {
       title="Projects across full stack and data."
       description="A balance of production systems and analytical work — the same problem-solving applied to two sides of the stack."
     >
-      <div className="grid gap-6 lg:grid-cols-2">
-        {projects.map((p, i) => (
-          <ProjectCard key={p.title} project={p} featured={i === 0} />
+      <div className="flex flex-col gap-6">
+        {projects.map((p) => (
+          <ProjectCard key={p.title} project={p} />
         ))}
       </div>
     </Section>
   );
 }
 
-function ProjectCard({ project, featured }: { project: Project; featured?: boolean }) {
+function ProjectCard({ project }: { project: Project }) {
   const accent =
     project.tag === "data"
       ? "text-data border-data/40"
